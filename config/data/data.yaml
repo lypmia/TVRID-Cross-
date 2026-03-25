@@ -1,0 +1,46 @@
+_target_: utils.data.DataConfig
+
+root: /data/lyp/data/DB_extracted
+train_csv: ${.root}/train_split.csv
+eval_csv: ${.root}/valid_split.csv
+data_root: ${.root}
+labels_csv: ${.train_csv}
+train_subdir: train
+eval_subdir: train
+
+modality: rgbd  # rgb | depth | rgbd
+val_mode: eval  # train | eval
+mask_rgb_with_depth: false
+depth_mask_threshold: 0.2
+
+sequence:
+  length: 4
+  sampling: even  # even | random
+
+transforms:
+  resize: [384, 192]  # Height, Width
+  crop: [384, 192]    # Height, Width
+  rgb_mean: [0.485, 0.456, 0.406]
+  rgb_std: [0.229, 0.224, 0.225]
+  depth_mean: 0.0
+  depth_std: 0.25
+  depth_channels: 3
+
+modality_dropout_p: 0.3 # Probability to drop a modality during training
+depth_3ch_encoding: true
+depth_hha_encoding: false
+depth_wavelet_input: false
+depth_pseudo_color: true
+depth_suppress_background: true
+depth_scale_mode: auto
+depth_scale_value: 10000.0
+
+batch_size: 16
+num_workers: 2
+shuffle: true
+pin_memory: true
+persistent_workers: false
+pk_sampler_enable: true
+pk_sampler_p: 2
+pk_sampler_k: 2
+pk_sampler_drop_last: true

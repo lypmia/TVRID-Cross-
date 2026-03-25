@@ -1,0 +1,52 @@
+defaults:
+  - data: data
+  - _self_
+
+seed: 42
+track: depth  # rgb | depth | cross | saai
+ckpt_path: null # Optional path to resume/finetune
+
+data:
+  val_mode: eval
+
+model:
+  fusion_mode: reid_lightning
+  embedding_size: 512
+  lr: 1.5e-4
+  margin: 0.3
+  warmup_epochs: 10
+  weight_decay: 0.05
+  align_weight: 1.0
+  ortho_weight: 0.1
+  use_rgb_loss: true
+  align_low: false
+  align_high: false
+  patch_grid: [2, 2]
+  lambda_low: 0.2
+  lambda_high: 0.8
+  normalize_tokens: true
+  compensate_high: false
+  rgb_layers_not_frozen: 3
+  rgb_ckpt_path: null
+  depth_ckpt_path: null
+  depth_use_resnet50: true
+  depth_num_parts: 3
+  depth_multiscale: true
+  rgb_teacher_ckpt: /data/lyp/compation/ICPR-2026-TVRID-main/lightning_logs/rgb_expert/lightning_logs/version_0/checkpoints/best-checkpoint-epoch=58-val/mAP=1.00.ckpt
+  rgb_teacher_weight: 0.5
+  wavelet_enable: true
+  wavelet_levels: 2
+  wavelet_align_weight: 0.5
+  highfreq_residual_enable: true
+  highfreq_residual_weight: 0.5
+  rkd_weight: 5.0
+  depth_id_loss_weight: 2.0
+
+trainer:
+  max_epochs: 100
+  accelerator: gpu
+  devices: [0]
+  log_every_n_steps: 10
+  enable_checkpointing: true
+  precision: 32-true
+  accumulate_grad_batches: 32
